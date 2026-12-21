@@ -11,6 +11,7 @@ import subprocess
 import time
 import os
 import sys
+import math
 from pathlib import Path
 
 def banner():
@@ -70,6 +71,8 @@ def get_user_input():
         try:
             delay_str = input("Delay per attempt (seconds, recommended 6-8): ").strip()
             delay = float(delay_str)
+            if not math.isfinite(delay):
+                raise ValueError
             if delay < 2.0:
                 print("Delay too low, setting minimum 4.0 seconds for reliability.")
                 delay = 4.0
